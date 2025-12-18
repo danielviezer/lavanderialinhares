@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lavanderia Linhares | Tecnologia e Cuidado</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #0076ff;
+            --accent: #00d2ff;
+            --dark: #002b5c;
+            --light-blue: #f0f7ff;
+            --glass: rgba(255, 255, 255, 0.85);
+            --shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Outfit', sans-serif; scroll-behavior: smooth; }
+
+        body { background: var(--light-blue); color: var(--dark); overflow-x: hidden; }
+
+        /* Animação de Fundo (Bolhas) */
+        #bg-bubbles {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background: linear-gradient(135deg, #ffffff 0%, #d6eaff 100%);
+            overflow: hidden;
+        }
+
+        .bubble {
+            position: absolute;
+            bottom: -100px;
+            background: rgba(0, 118, 255, 0.1);
+            border-radius: 50%;
+            animation: rise 10s infinite ease-in;
+        }
+
+        @keyframes rise {
+            0% { transform: translateY(0) scale(1); opacity: 0; }
+            50% { opacity: 0.6; }
+            100% { transform: translateY(-110vh) scale(1.5); opacity: 0; }
+        }
+
+        /* Header Moderno */
+        header {
+            position: fixed;
+            top: 0; width: 100%;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255,255,255,0.5);
+        }
+
+        .logo { font-size: 1.8rem; font-weight: 800; color: var(--primary); }
+        .logo span { color: var(--accent); }
+
+        nav a { text-decoration: none; color: var(--dark); font-weight: 600; margin-left: 30px; transition: 0.3s; }
+        nav a:hover { color: var(--primary); }
+
+        /* Hero Section */
+        .hero {
+            padding: 180px 8% 100px;
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            min-height: 100vh;
+        }
+
+        .hero-content { flex: 1; }
+        .hero-content h1 { font-size: 4rem; font-weight: 800; line-height: 1.1; margin-bottom: 25px; }
+        .hero-content h1 span { background: linear-gradient(to right, var(--primary), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero-content p { font-size: 1.2rem; margin-bottom: 35px; opacity: 0.9; }
+
+        .hero-image { flex: 1; position: relative; }
+        .hero-image img { 
+            width: 100%; border-radius: 40px; 
+            box-shadow: var(--shadow);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+
+        /* Botões */
+        .btn {
+            padding: 16px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: 0.3s;
+            display: inline-block;
+        }
+        .btn-primary { background: var(--primary); color: white; box-shadow: 0 10px 20px rgba(0,118,255,0.3); }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 15px 25px rgba(0,118,255,0.4); }
+
+        /* Cards de Serviços */
+        .section-title { text-align: center; margin-bottom: 60px; }
+        .section-title h2 { font-size: 2.5rem; }
+        
+        .grid-services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            padding: 0 8% 100px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            transition: 0.4s;
+            text-align: center;
+            border: 1px solid rgba(0,0,0,0.05);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+        }
+
+        .service-card:hover { transform: translateY(-10px); background: var(--primary); color: white; }
+        .service-card i { font-size: 3rem; color: var(--primary); margin-bottom: 20px; }
+        .service-card:hover i { color: white; }
+
+        /* Timeline de Tempo */
+        .time-box {
+            background: var(--dark);
+            color: white;
+            padding: 80px 8%;
+            border-radius: 60px;
+            margin: 0 5% 100px;
+            text-align: center;
+        }
+
+        .timeline {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin-top: 50px;
+            gap: 30px;
+        }
+
+        .time-item h4 { font-size: 1.5rem; color: var(--accent); }
+        .time-item p { opacity: 0.8; }
+
+        /* Planos Mensais */
+        .pricing {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            padding: 0 8% 100px;
+            flex-wrap: wrap;
+        }
+
+        .price-card {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            padding: 50px 40px;
+            border-radius: 40px;
+            width: 350px;
+            border: 2px solid white;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .price-card.featured { border-color: var(--primary); transform: scale(1.05); }
+        .price-card h3 { font-size: 1.8rem; margin-bottom: 10px; }
+        .price-card .amount { font-size: 3rem; font-weight: 800; color: var(--primary); margin: 20px 0; }
+
+        /* Footer */
+        footer {
+            background: white;
+            padding: 80px 8% 40px;
+            text-align: center;
+            border-radius: 60px 60px 0 0;
+        }
+
+        .social-links a {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin: 0 15px;
+            transition: 0.3s;
+        }
+
+        /* WhatsApp Flutuante */
+        .wpp-float {
+            position: fixed;
+            bottom: 30px; right: 30px;
+            background: #25d366;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+
+        @media (max-width: 968px) {
+            .hero { flex-direction: column; text-align: center; padding-top: 140px; }
+            .hero-content h1 { font-size: 2.8rem; }
+            nav { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="bg-bubbles"></div>
+
+    <header>
+        <div class="logo">LINHARES<span>.</span></div>
+        <nav>
+            <a href="#inicio">Início</a>
+            <a href="#servicos">Serviços</a>
+            <a href="#tempo">Tempo</a>
+            <a href="#precos">Preços</a>
+            <a href="#contato">Contato</a>
+        </nav>
+        <a href="https://wa.me/5527999998888" class="btn btn-primary" style="padding: 10px 25px;">Agendar</a>
+    </header>
+
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <div style="background: rgba(0,118,255,0.1); color: var(--primary); display: inline-block; padding: 8px 20px; border-radius: 20px; font-weight: 700; font-size: 0.9rem; margin-bottom: 20px;">✨ A MELHOR DE LINHARES</div>
+            <h1>Suas roupas merecem esse <span>cuidado.</span></h1>
+            <p>Unimos tecnologia de ponta e carinho artesanal para entregar suas roupas como novas em tempo recorde.</p>
+            <a href="#servicos" class="btn btn-primary">Conhecer Serviços</a>
+        </div>
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1517677208171-0bc6725a3e60?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" alt="Lavanderia">
+        </div>
+    </section>
+
+    <div class="section-title" id="servicos">
+        <h2>Serviços Especializados</h2>
+        <p>Soluções completas para seu dia a dia.</p>
+    </div>
+
+    <div class="grid-services">
+        <div class="service-card">
+            <i class="fas fa-soap"></i>
+            <h3>Lavagem Wet Cleaning</h3>
+            <p>Sistema ecológico que preserva as fibras e as cores dos seus tecidos.</p>
+        </div>
+        <div class="service-card">
+            <i class="fas fa-tshirt"></i>
+            <h3>Passadoria Premium</h3>
+            <p>Roupas impecavelmente passadas e prontas para o cabide.</p>
+        </div>
+        <div class="service-card">
+            <i class="fas fa-couch"></i>
+            <h3>Tapetes e Cortinas</h3>
+            <p>Higienização profunda para remover ácaros e sujeiras difíceis.</p>
+        </div>
+    </div>
+
+    <section class="time-box" id="tempo">
+        <h2>Tempo de Processamento</h2>
+        <p>Sabemos que você tem pressa. Por isso somos os mais rápidos.</p>
+        <div class="timeline">
+            <div class="time-item">
+                <h4>4 Horas</h4>
+                <p>Serviço Express<br>(Lavar e Secar)</p>
+            </div>
+            <div class="time-item">
+                <h4>24 Horas</h4>
+                <p>Serviço Padrão<br>(Completo)</p>
+            </div>
+            <div class="time-item">
+                <h4>48 Horas</h4>
+                <p>Peças Especiais<br>(Couro e Noivas)</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-title" id="precos">
+        <h2>Planos que Facilitam</h2>
+        <p>Economize tempo e dinheiro com nossos pacotes mensais.</p>
+    </div>
+
+    <div class="pricing">
+        <div class="price-card">
+            <h3>Essencial</h3>
+            <div class="amount">R$ 159</div>
+            <ul style="list-style: none; line-height: 2.5; margin-bottom: 30px;">
+                <li><i class="fas fa-check-circle" style="color: var(--primary)"></i> 20 Peças de Roupa</li>
+                <li><i class="fas fa-check-circle" style="color: var(--primary)"></i> Lavar e Dobrar</li>
+                <li><i class="fas fa-check-circle" style="color: var(--primary)"></i> Coleta e Entrega</li>
+            </ul>
+            <a href="#" class="btn btn-primary" style="background: none; border: 2px solid var(--primary); color: var(--primary);">Escolher Plano</a>
+        </div>
+
+        <div class="price-card featured">
+            <h3>Premium</h3>
+            <div class="amount">R$ 289</div>
+            <ul style="list-style: none; line-height: 2.5; margin-bottom: 30px;">
+                <li><i class="fas fa-check-circle" style="color: var(--primary)"></i> 50 Peças de Roupa</li>
+                <li><i class="fas fa-check-circle" style="color: var(--primary)"></i> Lavar, Passar e Dobrar</li>
+                <li><i class="fas fa-check-circle" style="color: var(--primary)"></i> Entrega Prioritária</li>
+            </ul>
+            <a href="#" class="btn btn-primary">Mais Escolhido</a>
+        </div>
+    </div>
+
+    <footer id="contato">
+        <h2 style="margin-bottom: 10px;">Lavanderia Linhares</h2>
+        <p>Rua Exemplo de Linhares, 123 - Centro</p>
+        <p style="margin-bottom: 30px;">Telefone: (27) 99999-8888</p>
+        <div class="social-links">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-whatsapp"></i></a>
+            <a href="#"><i class="fab fa-facebook"></i></a>
+        </div>
+        <hr style="margin: 40px 0; opacity: 0.1;">
+        <p style="font-size: 0.8rem; opacity: 0.5;">© 2025 Lavanderia Linhares. Todos os direitos reservados.</p>
+    </footer>
+
+    <a href="https://wa.me/5527999998888" class="wpp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+        WhatsApp Online
+    </a>
+
+    <script>
+        // Sistema de Bolhas Dinâmicas
+        const container = document.getElementById('bg-bubbles');
+        function createBubble() {
+            const bubble = document.createElement('div');
+            bubble.className = 'bubble';
+            const size = Math.random() * 60 + 20 + 'px';
+            bubble.style.width = size;
+            bubble.style.height = size;
+            bubble.style.left = Math.random() * 100 + 'vw';
+            bubble.style.animationDuration = Math.random() * 5 + 7 + 's';
+            container.appendChild(bubble);
+            setTimeout(() => { bubble.remove(); }, 12000);
+        }
+        setInterval(createBubble, 800);
+    </script>
+</body>
+</html>
